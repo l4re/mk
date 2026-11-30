@@ -30,7 +30,7 @@ $(if $(ROLE),$(OBJ_DIR)/.general.d: $(L4DIR)/mk/$(ROLE))
 
 ARCH = $(BUILD_ARCH)
 
-BUILDDIR_SEARCHPATH = $(OBJ_BASE)/bin/$(ARCH)_$(CPU)/plain:$(OBJ_BASE)/bin/$(ARCH)_$(CPU)/$(BUILD_ABI):$(OBJ_BASE)/lib/$(ARCH)_$(CPU)/std/plain:$(OBJ_BASE)/lib/$(ARCH)_$(CPU)/std/$(BUILD_ABI):$(OBJ_BASE)/assets
+BUILDDIR_SEARCHPATH = $(OBJ_BASE)/bin/$(ARCH)_$(CPU)/plain:$(OBJ_BASE)/bin/$(ARCH)_$(CPU)/l4f:$(OBJ_BASE)/lib/$(ARCH)_$(CPU)/std/plain:$(OBJ_BASE)/lib/$(ARCH)_$(CPU)/std/l4f:$(OBJ_BASE)/assets
 
 CROSS_COMPILE    ?= $(CROSS_COMPILE_$(ARCH))
 
@@ -57,7 +57,6 @@ PLATFORM_TYPE   ?= $(patsubst "%",%,$(CONFIG_PLATFORM_TYPE))
 BITS             = $(patsubst "%",%,$(CONFIG_BITS))
 CPU              = $(patsubst "%",%,$(CONFIG_CPU))
 CPU_ABI          = $(patsubst "%",%,$(CONFIG_CPU_ABI))
-BUILD_ABI        = $(patsubst "%",%,$(CONFIG_BUILD_ABI))
 BUILD_ARCH       = $(patsubst "%",%,$(CONFIG_BUILD_ARCH))
 MAKECONFS_ADD    = $(call strip_quotes,$(CONFIG_MAKECONFS_ADD))
 

@@ -22,27 +22,6 @@ config BUILD_ARCH
 	string
 # ARCH_NAME
 
-# currently we have nothing for abi linux, so just do not offer this option
-#choice
-#	prompt "ABI"
-#	default BUILD_ABI_l4f
-#
-#config BUILD_ABI_l4f
-#	bool "L4/Fiasco"
-#
-#config BUILD_ABI_linux
-#	bool "Linux"
-#
-#endchoice
-config BUILD_ABI_l4f
-	def_bool y
-
-
-config BUILD_ABI
-	string
-	default "l4f"   if BUILD_ABI_l4f
-	default "linux" if BUILD_ABI_linux
-
 # PF_INCLUDE
 source "mk/arch/Kconfig.common.inc"
 

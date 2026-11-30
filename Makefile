@@ -491,7 +491,7 @@ $(OBJ_BASE)/include/l4/bid_config.h: FORCE
 .PHONY: Makeconf.bid.local-helper
 Makeconf.bid.local-helper: $(OBJ_BASE)/include/l4/bid_config.h
 	$(VERBOSE)echo BUILD_SYSTEMS="$(strip $(ARCH)_$(CPU)-plain            \
-	               $(ARCH)_$(CPU)-$(BUILD_ABI))" >> $(DROPSCONF_CONFIG_MK)
+	               $(ARCH)_$(CPU)-l4f)" >> $(DROPSCONF_CONFIG_MK)
 	$(VERBOSE)$(foreach v, BID_COMPILER_TYPE BID_LD_TYPE \
 	              CONDITIONAL_WARNINGS_FULL CONDITIONAL_WARNINGS_MEDIUM \
 	              DIAGNOSTICS_SARIF DIAGNOSTICS_JSON DIAGNOSTICS_COLOR \
@@ -1083,7 +1083,7 @@ test:
 	fi
 	$(VERBOSE)test_tmp_dir=$$(mktemp -d); \
 	\
-	ln -fs "$(OBJ_BASE)/test/t/$(ARCH)_$(CPU)/$(BUILD_ABI)" \
+	ln -fs "$(OBJ_BASE)/test/t/$(ARCH)_$(CPU)/l4f" \
 	       "$${test_tmp_dir}/bid-tests"; \
 	\
 	$(if $(TEST_KUNIT_DIR),\

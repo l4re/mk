@@ -5,7 +5,7 @@
 #
 
 PKGDIR = .
-SYSTEMS = $(BUILD_ARCH)-$(BUILD_ABI)
+SYSTEMS = $(BUILD_ARCH)-l4f
 
 OBJ_DIR = $(SRC_DIR)/build
 
